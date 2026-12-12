@@ -1,30 +1,36 @@
-# React + TypeScript + Vite
+# tracker-app-ui
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React, TypeScript, and Vite project scaffold (2024) for a tracker interface. In its current state the application code is the Vite starter application: the tracker product functionality has not been built in this repository, and there is no live deployment.
 
-Currently, two official plugins are available:
+## Current state
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- `src/App.tsx` renders the default Vite + React starter page with a `useState` counter and links to the Vite and React documentation.
+- `src/main.tsx` is the entry point; `src/App.css` and `src/index.css` hold the starter styles; `src/assets/` contains the React logo.
+- `src/test/` contains test setup, and the repository is configured with ESLint (`.eslintrc.cjs`), Prettier, TypeScript project references (`tsconfig.json`, `tsconfig.node.json`), and `vite.config.ts`.
 
-## Expanding the ESLint configuration
+No tracker-specific screens, data model, routing, or API integration are present in `src/` at this time, so this README does not describe any.
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+## Stack
 
-- Configure the top-level `parserOptions` property like this:
+- React and TypeScript
+- Vite (dev server and build)
+- ESLint and Prettier
+- Husky pre-commit hook (`.husky/pre-commit`) with lint-staged configuration
+- GitHub Actions CI (`.github/workflows/ci.yml`)
 
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-  },
-}
+## Tooling and CI
+
+The CI workflow (`CI & Release`) runs on pushes and pull requests to `main` on Node.js 19.x: it installs dependencies with `npm ci`, then runs the test, lint, and build scripts when present, followed by a semantic-release step. A Husky `pre-commit` hook is configured locally.
+
+## Running locally
+
+```bash
+npm install
+npm run dev
 ```
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+Other scripts defined in `package.json` (such as build, lint, preview, and test) follow the standard Vite template; check `package.json` for the exact list before relying on them.
+
+## Maintenance status
+
+Scaffold-stage project from 2024; not a finished or deployed product. A previous homepage link was removed because it no longer resolved to a working deployment.
